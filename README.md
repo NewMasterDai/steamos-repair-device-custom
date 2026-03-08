@@ -20,3 +20,5 @@ Note that performance will vary depending on the storage media being used.
 
 As we continue to use this tool and fix any issues encountered, I would like to extend the tool to also be able to repair
 SteamOS installations that are part of a dual boot system.
+
+[![Video Title](https://img.youtube.com/vi/gYEuHtcH2hk/0.jpg)](https://www.youtube.com/watch?v=gYEuHtcH2hk)
