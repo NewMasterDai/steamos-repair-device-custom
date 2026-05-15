@@ -77,28 +77,38 @@ DISK_SIZE=$(( 2 + PART_SIZE_HOME + PART_SIZE_ESP + 2 * ( PART_SIZE_EFI + PART_SI
 #               OS addresses the disk by, and what GPT tables use as their basic written-to-disk unit.  Most everything
 #               is 512 or (rarely) 4096.
 
+# Partition numbers on ideal target device, by index
+FS_ESP=$(zenity --entry --title="Enter ESP partition index" --text="Enter ESP partition index:" --entry-text="5") || exit 1
+FS_EFI_A=$(zenity --entry --title="Enter EFI A partition index" --text="Enter EFI A partition index:" --entry-text="6") || exit 1
+FS_EFI_B=$(zenity --entry --title="Enter EFI B partition index" --text="Enter EFI B partition index:" --entry-text="7") || exit 1
+FS_ROOT_A=$(zenity --entry --title="Enter Root A partition index" --text="Enter Root A partition index:" --entry-text="8") || exit 1
+FS_ROOT_B=$(zenity --entry --title="Enter Root B partition index" --text="Enter Root B partition index:" --entry-text="9") || exit 1
+FS_VAR_A=$(zenity --entry --title="Enter Var A partition index" --text="Enter Var A partition index:" --entry-text="10") || exit 1
+FS_VAR_B=$(zenity --entry --title="Enter Var B partition index" --text="Enter Var B partition index:" --entry-text="11") || exit 1
+FS_HOME=$(zenity --entry --title="Enter Home partition index" --text="Enter Home partition index:" --entry-text="12") || exit 1
+
+# Original partition indices
+#FS_ESP=1
+#FS_EFI_A=2
+#FS_EFI_B=3
+#FS_ROOT_A=4
+#FS_ROOT_B=5
+#FS_VAR_A=6
+#FS_VAR_B=7
+#FS_HOME=8
+
 TARGET_SECTOR_SIZE=512 # Passed to `losetup` to emulate, affects the sector-offsets sfdisk ends up writing.
 readvar PARTITION_TABLE <<END_PARTITION_TABLE
   label: gpt
-  %%DISKPART%%1: name="esp",      size=         ${PART_SIZE_ESP}MiB,  type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B
-  %%DISKPART%%2: name="efi-A",    size=         ${PART_SIZE_EFI}MiB,  type=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7
-  %%DISKPART%%3: name="efi-B",    size=         ${PART_SIZE_EFI}MiB,  type=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7
-  %%DISKPART%%4: name="rootfs-A", size=         ${PART_SIZE_ROOT}MiB, type=4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709
-  %%DISKPART%%5: name="rootfs-B", size=         ${PART_SIZE_ROOT}MiB, type=4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709
-  %%DISKPART%%6: name="var-A",    size=         ${PART_SIZE_VAR}MiB,  type=4D21B016-B534-45C2-A9FB-5C16E091FD2D
-  %%DISKPART%%7: name="var-B",    size=         ${PART_SIZE_VAR}MiB,  type=4D21B016-B534-45C2-A9FB-5C16E091FD2D
-  %%DISKPART%%8: name="home",     size=         ${PART_SIZE_HOME}MiB, type=933AC7E1-2EB4-4F13-B844-0E14E2AEF915
+  %%DISKPART%%${FS_ESP}: name="esp",      size=         ${PART_SIZE_ESP}MiB,  type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B
+  %%DISKPART%%${FS_EFI_A}: name="efi-A",    size=         ${PART_SIZE_EFI}MiB,  type=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7
+  %%DISKPART%%${FS_EFI_B}: name="efi-B",    size=         ${PART_SIZE_EFI}MiB,  type=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7
+  %%DISKPART%%${FS_ROOT_A}: name="rootfs-A", size=         ${PART_SIZE_ROOT}MiB, type=4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709
+  %%DISKPART%%${FS_ROOT_B}: name="rootfs-B", size=         ${PART_SIZE_ROOT}MiB, type=4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709
+  %%DISKPART%%${FS_VAR_A}: name="var-A",    size=         ${PART_SIZE_VAR}MiB,  type=4D21B016-B534-45C2-A9FB-5C16E091FD2D
+  %%DISKPART%%${FS_VAR_B}: name="var-B",    size=         ${PART_SIZE_VAR}MiB,  type=4D21B016-B534-45C2-A9FB-5C16E091FD2D
+  %%DISKPART%%${FS_HOME}: name="home",     size=         ${PART_SIZE_HOME}MiB, type=933AC7E1-2EB4-4F13-B844-0E14E2AEF915
 END_PARTITION_TABLE
-
-# Partition numbers on ideal target device, by index
-FS_ESP=1
-FS_EFI_A=2
-FS_EFI_B=3
-FS_ROOT_A=4
-FS_ROOT_B=5
-FS_VAR_A=6
-FS_VAR_B=7
-FS_HOME=8
 
 diskpart() { echo "$DISK$DISK_SUFFIX$1"; }
 
