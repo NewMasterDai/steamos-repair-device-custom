@@ -140,7 +140,7 @@ cmd() { showcmd "$@"; "$@"; }
 
 # Helper to format
 fmt_ext4()  { [[ $# -eq 2 && -n $1 && -n $2 ]] || die; cmd sudo mkfs.ext4 -F -L "$1" "$2"; }
-fmt_fat32() { [[ $# -eq 2 && -n $1 && -n $2 ]] || die; cmd sudo mkfs.vfat -n"$1" "$2"; }
+fmt_fat32() { [[ $# -eq 2 && -n $1 && -n $2 ]] || die; cmd sudo mkfs.vfat -F 32 -n"$1" "$2"; }
 
 ##
 ## Prompt mechanics - currently using Zenity
