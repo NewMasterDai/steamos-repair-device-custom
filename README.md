@@ -23,10 +23,12 @@ SteamOS installations that are part of a dual boot system.
 
 # Installation
 
-curl -fsSL -O https://github.com/InnoVision-Games/steamos-repair-device-custom/releases/latest/download/repair_device_custom.sh
-curl -fsSL -O https://github.com/InnoVision-Games/steamos-repair-device-custom/releases/latest/download/SHA256SUMS
+```bash
+curl -fsSL -O https://github.com/NewMasterDai/steamos-repair-device-custom/releases/latest/download/repair_device_custom.sh
+curl -fsSL -O https://github.com/NewMasterDai/steamos-repair-device-custom/releases/latest/download/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
 chmod +x repair_device_custom.sh
 ./repair_device_custom.sh
+```
 
 [![Video Title](https://img.youtube.com/vi/gYEuHtcH2hk/0.jpg)](https://www.youtube.com/watch?v=gYEuHtcH2hk)
